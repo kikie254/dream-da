@@ -1,0 +1,5 @@
+---
+import { generalWhatsAppUrl } from '../lib/whatsapp';
+const { heading = 'Tell us about your journey' } = Astro.props;
+---
+<section class="bg-sand p-6 md:p-8"><h2 class="text-3xl">{heading}</h2><p class="mt-2 text-charcoal/70">For the quickest response, send your requirements directly through WhatsApp.</p><a class="btn-primary mt-6 inline-flex" href={generalWhatsAppUrl()} target="_blank" rel="noopener noreferrer">Start WhatsApp enquiry</a></section>
