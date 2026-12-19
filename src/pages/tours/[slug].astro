@@ -1,12 +1,14 @@
 ---
 import PageLayout from '../../layouts/PageLayout.astro';
 import { tourWhatsAppUrl } from '../../lib/whatsapp';
-const tours = [
- {slug:'rift-valley-getaways',name:'Rift Valley Getaways',description:'Discuss a journey around the Rift Valley based on your preferred destination, dates and group size.'},
- {slug:'kenya-wildlife-adventures',name:'Kenya Wildlife Adventures',description:'Share the wildlife destinations you are interested in and ask about possible travel arrangements.'},
- {slug:'private-group-travel',name:'Private & Group Travel',description:'Discuss a travel plan for couples, families, friends or organised groups.'},
-];
-export function getStaticPaths(){return tours.map((tour)=>({params:{slug:tour.slug},props:{tour}}));}
+export function getStaticPaths(){
+ const tours = [
+  {slug:'rift-valley-getaways',name:'Rift Valley Getaways',description:'Discuss a journey around the Rift Valley based on your preferred destination, dates and group size.'},
+  {slug:'kenya-wildlife-adventures',name:'Kenya Wildlife Adventures',description:'Share the wildlife destinations you are interested in and ask about possible travel arrangements.'},
+  {slug:'private-group-travel',name:'Private & Group Travel',description:'Discuss a travel plan for couples, families, friends or organised groups.'},
+ ];
+ return tours.map((tour)=>({params:{slug:tour.slug},props:{tour}}));
+}
 const { tour } = Astro.props;
 ---
 <PageLayout title={`${tour.name} | DreamDaze Tours & Car Hire`} description={tour.description} eyebrow="Travel enquiry" heading={tour.name} intro={tour.description}>
