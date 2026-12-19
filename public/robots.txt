@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://www.dreamdazetours.co.ke/sitemap-index.xml
