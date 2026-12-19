@@ -1,0 +1,5 @@
+---
+import { tourWhatsAppUrl } from '../lib/whatsapp';
+const { name = 'Travel enquiry', slug = 'travel-enquiry', description = 'Tell us your destination, dates and group size to discuss available arrangements.' } = Astro.props;
+---
+<article class="border border-charcoal/10 bg-white"><div class="flex aspect-[4/3] items-center justify-center bg-sand p-8 text-center"><span class="font-medium text-acacia">Ask us about available travel arrangements.</span></div><div class="p-6"><p class="eyebrow text-acacia">Tours & travel</p><h3 class="mt-2 text-2xl">{name}</h3><p class="mt-3 text-charcoal/70">{description}</p><div class="mt-5 flex gap-3"><a class="btn-outline" href={`/tours/${slug}/`}>Details</a><a class="btn-primary" href={tourWhatsAppUrl(name)} target="_blank" rel="noopener noreferrer">Enquire</a></div></div></article>
