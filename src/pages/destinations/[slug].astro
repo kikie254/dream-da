@@ -1,12 +1,14 @@
 ---
 import PageLayout from '../../layouts/PageLayout.astro';
 import { generalWhatsAppUrl } from '../../lib/whatsapp';
-const destinations = [
- {slug:'lake-nakuru',name:'Lake Nakuru National Park',summary:'A wildlife destination in the Rift Valley, within reach of Nakuru.'},
- {slug:'lake-naivasha',name:'Lake Naivasha',summary:'A scenic lakeside destination for a relaxed escape.'},
- {slug:'maasai-mara',name:'Maasai Mara',summary:'A celebrated Kenyan wildlife destination.'},
-];
-export function getStaticPaths(){return destinations.map((destination)=>({params:{slug:destination.slug},props:{destination}}));}
+export function getStaticPaths(){
+ const destinations = [
+  {slug:'lake-nakuru',name:'Lake Nakuru National Park',summary:'A wildlife destination in the Rift Valley, within reach of Nakuru.'},
+  {slug:'lake-naivasha',name:'Lake Naivasha',summary:'A scenic lakeside destination for a relaxed escape.'},
+  {slug:'maasai-mara',name:'Maasai Mara',summary:'A celebrated Kenyan wildlife destination.'},
+ ];
+ return destinations.map((destination)=>({params:{slug:destination.slug},props:{destination}}));
+}
 const { destination } = Astro.props;
 ---
 <PageLayout title={`${destination.name} | DreamDaze Destinations`} description={`Explore travel ideas for ${destination.name} with DreamDaze Tours & Car Hire in Nakuru.`} eyebrow="Destination inspiration" heading={destination.name} intro={destination.summary}>
