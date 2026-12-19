@@ -1,0 +1,10 @@
+---
+import PageLayout from '../../layouts/PageLayout.astro';
+import { vehicleWhatsAppUrl } from '../../lib/whatsapp';
+const vehicles = [{slug:'available-vehicles',name:'Available Vehicles'}];
+export function getStaticPaths(){return vehicles.map((vehicle)=>({params:{slug:vehicle.slug},props:{vehicle}}));}
+const { vehicle } = Astro.props;
+---
+<PageLayout title={`${vehicle.name} | DreamDaze Car Hire`} description="Enquire about current car hire availability and rental options with DreamDaze in Nakuru." eyebrow="Car hire enquiry" heading={vehicle.name} intro="Tell us your preferred vehicle type, travel dates and destination. The team will confirm available options and rental terms.">
+<section class="section-pad"><div class="container-site grid gap-10 md:grid-cols-2"><div class="flex aspect-[4/3] items-center justify-center bg-sand p-8 text-center"><p class="max-w-xs font-medium text-acacia">Contact us for current vehicle photographs and specifications.</p></div><div><p class="eyebrow text-acacia">Rental information</p><h2 class="mt-3 text-3xl">Request a quotation</h2><p class="mt-4 text-charcoal/70">Vehicle model, passenger capacity, luggage capacity, transmission, rental price, insurance terms and availability are confirmed directly with DreamDaze before booking.</p><a class="btn-primary mt-7" href={vehicleWhatsAppUrl(vehicle.name)} target="_blank" rel="noopener noreferrer">Ask about car hire</a></div></div></section>
+</PageLayout>
