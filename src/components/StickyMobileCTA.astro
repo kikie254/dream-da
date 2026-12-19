@@ -1,0 +1,6 @@
+---
+import { MessageCircle, Phone } from '@lucide/astro';
+import { WHATSAPP_NUMBER } from '../lib/constants';
+import { generalWhatsAppUrl } from '../lib/whatsapp';
+---
+<div class="fixed inset-x-0 bottom-0 z-40 grid grid-cols-2 border-t border-charcoal/10 bg-paper p-2 shadow-[0_-8px_30px_rgba(0,0,0,.12)] md:hidden"><a class="flex min-h-12 items-center justify-center gap-2 bg-acacia px-3 text-sm font-semibold text-white no-underline" href={generalWhatsAppUrl()} target="_blank" rel="noopener noreferrer"><MessageCircle size={18} /> WhatsApp</a><a class="flex min-h-12 items-center justify-center gap-2 border border-acacia px-3 text-sm font-semibold text-acacia no-underline" href={`tel:+${WHATSAPP_NUMBER}`}><Phone size={18} /> Call DreamDaze</a></div>
