@@ -1,0 +1,12 @@
+---
+import PageLayout from '../../layouts/PageLayout.astro';
+import DestinationCard from '../../components/DestinationCard.astro';
+const destinations = [
+ {name:'Lake Nakuru National Park',slug:'lake-nakuru',image:'https://images.unsplash.com/photo-1516426122078-c23e76319801?auto=format&fit=crop&w=900&q=80',alt:'African wildlife landscape',description:'A nearby wildlife destination in the Rift Valley.'},
+ {name:'Lake Naivasha',slug:'lake-naivasha',image:'https://images.unsplash.com/photo-1516026672322-bc52d61a55d5?auto=format&fit=crop&w=900&q=80',alt:'Kenyan lakeside scenery',description:'A scenic destination for a getaway.'},
+ {name:'Maasai Mara',slug:'maasai-mara',image:'https://images.unsplash.com/photo-1534177616072-ef7dc120449d?auto=format&fit=crop&w=900&q=80',alt:'African savannah scenery',description:'One of Kenya’s best-known wildlife destinations.'},
+];
+---
+<PageLayout title="Kenya Destinations | DreamDaze Tours & Car Hire" description="Explore destination ideas in Kenya with DreamDaze Tours & Car Hire in Nakuru. Enquire about travel arrangements and availability." eyebrow="Explore Kenya" heading="Where would you like your next journey to take you?" intro="Explore a few destination ideas and contact DreamDaze to discuss transport and travel arrangements. Each trip, itinerary and availability must be confirmed directly.">
+<section class="section-pad"><div class="container-site grid gap-6 sm:grid-cols-2 lg:grid-cols-3">{destinations.map((destination)=><DestinationCard {...destination} />)}</div></section>
+</PageLayout>
