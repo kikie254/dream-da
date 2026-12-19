@@ -1,0 +1,5 @@
+---
+import BaseLayout from './BaseLayout.astro';
+const { title, description, eyebrow, heading, intro } = Astro.props;
+---
+<BaseLayout title={title} description={description}><main><section class="bg-sand py-16 md:py-24"><div class="container-site"><p class="eyebrow text-acacia">{eyebrow}</p><h1 class="mt-4 max-w-3xl text-4xl md:text-6xl">{heading}</h1>{intro && <p class="mt-5 max-w-2xl text-lg text-charcoal/75">{intro}</p>}</div></section><slot /></main></BaseLayout>
