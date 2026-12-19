@@ -1,0 +1,14 @@
+---
+import PageLayout from '../../layouts/PageLayout.astro';
+import { generalWhatsAppUrl } from '../../lib/whatsapp';
+const destinations = [
+ {slug:'lake-nakuru',name:'Lake Nakuru National Park',summary:'A wildlife destination in the Rift Valley, within reach of Nakuru.'},
+ {slug:'lake-naivasha',name:'Lake Naivasha',summary:'A scenic lakeside destination for a relaxed escape.'},
+ {slug:'maasai-mara',name:'Maasai Mara',summary:'A celebrated Kenyan wildlife destination.'},
+];
+export function getStaticPaths(){return destinations.map((destination)=>({params:{slug:destination.slug},props:{destination}}));}
+const { destination } = Astro.props;
+---
+<PageLayout title={`${destination.name} | DreamDaze Destinations`} description={`Explore travel ideas for ${destination.name} with DreamDaze Tours & Car Hire in Nakuru.`} eyebrow="Destination inspiration" heading={destination.name} intro={destination.summary}>
+<section class="section-pad"><div class="container-site"><div class="bg-sand p-7 md:p-10"><h2 class="text-3xl">Plan a visit</h2><p class="mt-3 max-w-3xl text-charcoal/70">Tell us your preferred travel dates, number of travellers and transport needs. DreamDaze can discuss possible arrangements and confirm availability, routes, fees and itinerary details before you book.</p><a class="btn-primary mt-6" href={generalWhatsAppUrl()} target="_blank" rel="noopener noreferrer">Ask about this destination</a></div></div></section>
+</PageLayout>
