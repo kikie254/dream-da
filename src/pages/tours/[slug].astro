@@ -1,0 +1,14 @@
+---
+import PageLayout from '../../layouts/PageLayout.astro';
+import { tourWhatsAppUrl } from '../../lib/whatsapp';
+const tours = [
+ {slug:'rift-valley-getaways',name:'Rift Valley Getaways',description:'Discuss a journey around the Rift Valley based on your preferred destination, dates and group size.'},
+ {slug:'kenya-wildlife-adventures',name:'Kenya Wildlife Adventures',description:'Share the wildlife destinations you are interested in and ask about possible travel arrangements.'},
+ {slug:'private-group-travel',name:'Private & Group Travel',description:'Discuss a travel plan for couples, families, friends or organised groups.'},
+];
+export function getStaticPaths(){return tours.map((tour)=>({params:{slug:tour.slug},props:{tour}}));}
+const { tour } = Astro.props;
+---
+<PageLayout title={`${tour.name} | DreamDaze Tours & Car Hire`} description={tour.description} eyebrow="Travel enquiry" heading={tour.name} intro={tour.description}>
+<section class="section-pad"><div class="container-site grid gap-8 md:grid-cols-[1.2fr_.8fr]"><div><div class="flex aspect-[3/2] items-center justify-center bg-sand p-8 text-center"><p class="font-medium text-acacia">Ask our team about current travel options.</p></div><h2 class="mt-8 text-3xl">Let's plan around your preferences.</h2><p class="mt-3 text-charcoal/70">Share your preferred destination, travel dates, number of travellers, transport requirements and approximate budget. DreamDaze will confirm which arrangements are available.</p></div><aside class="h-fit bg-sand p-6"><p class="eyebrow text-acacia">Request a quotation</p><h2 class="mt-3 text-3xl">Start your trip enquiry.</h2><p class="mt-3 text-sm text-charcoal/70">Itinerary, pricing, inclusions and dates are confirmed individually before booking.</p><a class="btn-primary mt-6 w-full" href={tourWhatsAppUrl(tour.name)} target="_blank" rel="noopener noreferrer">Enquire on WhatsApp</a></aside></div></section>
+</PageLayout>
