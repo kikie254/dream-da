@@ -1,0 +1,4 @@
+---
+const { name, slug, image, alt, description } = Astro.props;
+---
+<article class="group relative overflow-hidden bg-acacia"><a href={`/destinations/${slug}/`} class="block"><img src={image} alt={alt} width="900" height="1100" loading="lazy" class="aspect-[4/5] w-full object-cover transition duration-500 group-hover:scale-105" /><div class="absolute inset-0 bg-gradient-to-t from-black/75 via-transparent to-transparent"></div><div class="absolute inset-x-0 bottom-0 p-6 text-white"><h3 class="text-2xl">{name}</h3><p class="mt-2 text-sm text-white/80">{description}</p><span class="mt-4 inline-block text-sm font-semibold underline underline-offset-4">Explore destination</span></div></a></article>
