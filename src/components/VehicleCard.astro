@@ -1,0 +1,5 @@
+---
+import { vehicleWhatsAppUrl } from '../lib/whatsapp';
+const { name = 'Available vehicles', slug = 'available-vehicles', price = 'Request a quotation', description = 'Tell us your travel dates and vehicle requirements. Availability and rates are confirmed directly.' } = Astro.props;
+---
+<article class="border border-charcoal/10 bg-white"><a href={`/fleet/${slug}/`} class="block"><div class="flex aspect-[4/3] items-center justify-center bg-sand p-8 text-center"><p class="max-w-xs text-sm font-medium text-acacia">Ask us for current vehicle photos and availability.</p></div></a><div class="p-6"><p class="eyebrow text-acacia">Car hire</p><h3 class="mt-2 text-2xl">{name}</h3><p class="mt-2 text-charcoal/70">{description}</p><p class="mt-4 font-semibold">{price}</p><div class="mt-5 flex flex-wrap gap-3"><a class="btn-outline" href={`/fleet/${slug}/`}>More information</a><a class="btn-primary" href={vehicleWhatsAppUrl(name)} target="_blank" rel="noopener noreferrer">Enquire</a></div></div></article>
