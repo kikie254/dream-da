@@ -1,0 +1,13 @@
+---
+import PageLayout from '../../layouts/PageLayout.astro';
+import TourCard from '../../components/TourCard.astro';
+import { generalWhatsAppUrl } from '../../lib/whatsapp';
+const tours = [
+ {name:'Rift Valley Getaways',slug:'rift-valley-getaways',description:'Explore destinations around the Rift Valley. Share your dates and interests for a tailored enquiry.'},
+ {name:'Kenya Wildlife Adventures',slug:'kenya-wildlife-adventures',description:'Tell us which wildlife destinations you would love to visit and request a trip quotation.'},
+ {name:'Private & Group Travel',slug:'private-group-travel',description:'Discuss travel arrangements for couples, families, friends or organised groups.'},
+];
+---
+<PageLayout title="Tours & Travel from Nakuru | DreamDaze Tours & Car Hire" description="Plan a Kenya getaway with DreamDaze Tours & Car Hire in Nakuru. Share your destination, travel dates and group size to request available options." eyebrow="Tours & travel" heading="Where would you love to go?" intro="Start with the destination you have in mind. Tell us your dates, group size and travel preferences, then contact DreamDaze to discuss available arrangements.">
+<section class="section-pad"><div class="container-site"><div class="grid gap-6 md:grid-cols-3">{tours.map((tour)=><TourCard {...tour} />)}</div><div class="mt-12 bg-sand p-7 md:p-10"><h2 class="text-3xl">Let's plan around your dates.</h2><p class="mt-3 max-w-2xl text-charcoal/70">Share your preferred destination, travel dates, number of travellers, transport needs and approximate budget. We will discuss the options and confirm what is available.</p><a class="btn-primary mt-6" href={generalWhatsAppUrl()} target="_blank" rel="noopener noreferrer">Plan a trip on WhatsApp</a></div></div></section>
+</PageLayout>
