@@ -1,8 +1,10 @@
 ---
 import PageLayout from '../../layouts/PageLayout.astro';
 import { vehicleWhatsAppUrl } from '../../lib/whatsapp';
-const vehicles = [{slug:'available-vehicles',name:'Available Vehicles'}];
-export function getStaticPaths(){return vehicles.map((vehicle)=>({params:{slug:vehicle.slug},props:{vehicle}}));}
+export function getStaticPaths(){
+ const vehicles = [{slug:'available-vehicles',name:'Available Vehicles'}];
+ return vehicles.map((vehicle)=>({params:{slug:vehicle.slug},props:{vehicle}}));
+}
 const { vehicle } = Astro.props;
 ---
 <PageLayout title={`${vehicle.name} | DreamDaze Car Hire`} description="Enquire about current car hire availability and rental options with DreamDaze in Nakuru." eyebrow="Car hire enquiry" heading={vehicle.name} intro="Tell us your preferred vehicle type, travel dates and destination. The team will confirm available options and rental terms.">
